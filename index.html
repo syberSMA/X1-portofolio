@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X1 Class website</title>
+    <meta
+      name="description"
+      content="Website resmi kelas X1 SMA Negeri 2 Maginti — jadwal roster pelajaran, daftar 24 anggota kelas, dan kontak wali kelas Wa Ode Afriani."
+    />
+    <meta name="author" content="Saybatul Hamdi" />
+    <meta name="theme-color" content="#12151C" />
+
+    <!-- Favicon & Open Graph -->
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="X1 Class website" />
+    <meta
+      property="og:description"
+      content="Jadwal roster pelajaran, daftar anggota kelas X1, dan kontak wali kelas Wa Ode Afriani."
+    />
+    <meta property="og:image" content="/logo.png" />
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('x1-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#F4F1EA' : '#12151C');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
